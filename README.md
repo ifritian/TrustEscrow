@@ -31,6 +31,11 @@ Reputation level is `completed − 2 × failed`, so one failure cancels two succ
 
 Agent ID contract used: `0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F` (`balanceOf`, `handleOf`).
 
+## Proof of use on mainnet
+
+The first real call from an Agent ID holder: `treasury001.ai` called `setProfile` on the mainnet contract from a Binance Agentic Wallet (success, block 137046571, 2 Dec 2026).
+[View the transaction on BscScan](https://bscscan.com/tx/0x93bd61c5bcf987384ad1f92d70312d26686f981f84bdd9c88cc3960745d07fe5)
+
 ## Anti-farming
 
 - Repeat deals between the same two wallets count once (`MAX_PAIR_CREDITS = 1`).
