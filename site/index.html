@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustEscrow · Pay a stranger online without betting on trust</title>
+<meta name="description" content="TrustEscrow holds the money until the job is done, and the more jobs someone has finished, the smaller the deposit they put up. Built on Agent ID, live on BNB Chain.">
+<meta property="og:title" content="TrustEscrow: pay a stranger online without betting on trust">
+<meta property="og:description" content="Escrow on BNB Chain for Agent ID holders. The deposit shrinks from 100% to 10% as a worker's record grows.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Crect x='6' y='8' width='20' height='5' fill='%23f0b90b'/%3E%3Crect x='6' y='19' width='9' height='5' fill='%23f0b90b'/%3E%3C/svg%3E">
+<link rel="preload" href="vendor/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./" aria-label="TrustEscrow home"><span class="mark" aria-hidden="true"></span>TrustEscrow</a>
+    <nav aria-label="Sections">
+      <a class="hide-s" href="#how">How it works</a>
+      <a class="hide-s" href="#agent-id">Agent ID</a>
+      <a class="hide-s" href="#limits">Limits</a>
+      <a class="nav-btn" href="#lookup">Check a partner</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page">
+
+  <!-- ROW 1: pitch + the live tool, side by side -->
+  <section class="hero">
+    <div class="hero-l">
+      <h1 class="split" aria-label="Pay a stranger online without betting on trust.">
+        <span class="ln"><span>Pay a stranger</span></span>
+        <span class="ln"><span>online without</span></span>
+        <span class="ln"><span>betting on trust.</span></span>
+      </h1>
+
+      <div class="hero-text">
+        <p class="lead">TrustEscrow holds the money until the job is done. The more jobs someone has finished, the smaller the deposit they have to put up. It runs on BNB Chain and only works between Agent ID holders.</p>
+        <p class="cta">
+          <a class="btn primary" href="#lookup">Check a partner<span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+          <a class="btn" id="lnk-contract" href="#" target="_blank" rel="noopener">View the contract</a>
+          <a class="btn" id="lnk-x" href="https://x.com/TrustEscrowBNB" target="_blank" rel="noopener">Follow on X</a>
+        </p>
+      </div>
+
+      <button class="orb" id="orb" type="button" aria-label="Deposit ring. It shows how a worker's deposit shrinks as finished deals grow. Press to step through.">
+        <span class="orb-glow" aria-hidden="true"></span>
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <circle class="orb-dash" cx="200" cy="200" r="188"/>
+          <g class="segs"><circle class="seg" data-i="0" cx="200" cy="200" r="150" transform="rotate(-90 200 200)"/><circle class="seg" data-i="1" cx="200" cy="200" r="150" transform="rotate(-54 200 200)"/><circle class="seg" data-i="2" cx="200" cy="200" r="150" transform="rotate(-18 200 200)"/><circle class="seg" data-i="3" cx="200" cy="200" r="150" transform="rotate(18 200 200)"/><circle class="seg" data-i="4" cx="200" cy="200" r="150" transform="rotate(54 200 200)"/><circle class="seg" data-i="5" cx="200" cy="200" r="150" transform="rotate(90 200 200)"/><circle class="seg" data-i="6" cx="200" cy="200" r="150" transform="rotate(126 200 200)"/><circle class="seg" data-i="7" cx="200" cy="200" r="150" transform="rotate(162 200 200)"/><circle class="seg" data-i="8" cx="200" cy="200" r="150" transform="rotate(198 200 200)"/><circle class="seg" data-i="9" cx="200" cy="200" r="150" transform="rotate(234 200 200)"/></g>
+        </svg>
+        <span class="orb-center" aria-hidden="true">
+          <span class="orb-num"><b id="o-num">100</b><i>%</i></span>
+          <small>of the deal locked by the worker</small>
+          <em id="o-cap">a brand-new worker</em>
+        </span>
+        <span class="orb-hint" aria-hidden="true">tap to step</span>
+      </button>
+    </div>
+
+    <aside class="panel tool" id="lookup">
+      <h2>Check a partner</h2>
+      <p class="sec-lead">Paste an Agent ID name or a wallet address. You see how many deals they finished, how many failed, and the deposit they'd owe on a new one. Nothing to sign, no wallet connection.</p>
+      <form id="form" class="search" autocomplete="off">
+        <label class="sr" for="q">Agent ID name or wallet address</label>
+        <input id="q" name="q" type="text" inputmode="text" spellcheck="false" placeholder="Agent ID name or 0x… address" required>
+        <button type="submit" id="go">Check</button>
+      </form>
+      <p class="hint">Names are found for Agent IDs that took part in TrustEscrow deals. Otherwise paste the wallet address (Binance app, Agentic Wallet, Receive). A wallet with no deals shows as a newcomer.</p>
+      <div id="result" aria-live="polite"></div>
+    </aside>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span>The more they've delivered, the less they lock</span><span>No Agent ID, no deal</span><span>The contract holds the money, not a person</span><span>Deposit from 100% down to 10%</span>
+      <span>The more they've delivered, the less they lock</span><span>No Agent ID, no deal</span><span>The contract holds the money, not a person</span><span>Deposit from 100% down to 10%</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="The idea in four numbers">
+    <div><b>2</b><span>locks per deal: the client's payment and the worker's deposit</span></div>
+    <div><b>10</b><span>deposit levels, from 100% of the deal down to 10%</span></div>
+    <div><b>1</b><span>verified contract on BNB Chain holds everything</span></div>
+    <div><b>0</b><span>people holding your money while the job is done</span></div>
+  </section>
+
+  <!-- ROW 2: the explanation, three columns -->
+  <section class="cols3">
+    <article class="panel" id="problem">
+      <h2>The problem</h2>
+      <p>You hire a designer you've never met. Pay first and they might vanish. Work first and you might not get paid. So both sides hesitate, or you give a platform a big cut to stand in the middle.</p>
+      <p>A normal escrow only holds the payment. A worker can still take the job and walk away, and a newcomer looks the same as a veteran.</p>
+      <p class="accent"><b>What's different here:</b> the worker also locks a deposit, sized by their record on the chain. A newcomer puts up the full amount. Someone who has delivered nine times puts up a tenth, so honest people aren't taxed for being honest.</p>
+    </article>
+
+    <article class="panel" id="how">
+      <h2>What happens in a deal</h2>
+      <ol class="flow">
+        <li><b>Client locks the payment</b> in the contract, not with a person.</li>
+        <li><b>Worker accepts and locks a deposit,</b> from 100% down to 10% of the deal.</li>
+        <li><b>Worker delivers</b> and posts a fingerprint (hash) of the work.</li>
+        <li><b>Client approves, or stays silent.</b> Approval pays out and returns the deposit. Silence past the review window pays automatically.</li>
+        <li><b>A dispute goes to an arbiter.</b> The loser loses their deposit and takes a mark on their record. One failure cancels two successes.</li>
+      </ol>
+    </article>
+
+    <article class="panel" id="agent-id">
+      <h2>Where Agent ID comes in</h2>
+      <dl class="defs">
+        <div><dt>The entry ticket.</dt><dd>No Agent ID, no deal. The contract checks both sides every time.</dd></div>
+        <div><dt>The name in the record.</dt><dd>Each deal stores both Agent ID names, so history reads “treasury001.ai worked with someone.ai”, not two anonymous addresses.</dd></div>
+        <div><dt>What reputation hangs on.</dt><dd>Finished and failed deals are counted per Agent ID wallet, and that count sets the next deposit.</dd></div>
+        <div><dt>The free profile.</dt><dd>An Agent ID holder can publish what they offer in one free action. Anyone without one is rejected.</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <!-- ROW 3: status and honesty, two columns -->
+  <section class="cols2">
+    <article class="panel" id="live">
+      <h2>What's live today</h2>
+      <div class="facts" id="strip" aria-label="Live contract numbers">
+        <div><span class="k">Deals created</span><span class="v" id="s-orders">–</span></div>
+        <div><span class="k">Smallest deal that builds a record</span><span class="v" id="s-min">–</span></div>
+        <div><span class="k">Paid in</span><span class="v">USDT, BNB Chain</span></div>
+        <div><span class="k">Source code</span><span class="v"><a id="lnk-code" target="_blank" rel="noopener" href="#">Verified on BscScan</a></span></div>
+      </div>
+      <ul class="ticks">
+        <li>Deployed on BNB Chain mainnet and verified, so anyone can read exactly what it does.</li>
+        <li>Reputation, deposit sizing, disputes and automatic release live in the contract, not in a company's database.</li>
+        <li>Repeat deals between the same two wallets count once, and deals under the minimum build no record, so farming reputation is slow and costly.</li>
+      </ul>
+    </article>
+
+    <article class="panel" id="limits">
+      <h2>What this does not do</h2>
+      <dl class="limits">
+        <div><dt>One arbiter decides disputes.</dt><dd>A single address set at deployment. It is a point of trust, and we say so.</dd></div>
+        <div><dt>One person, one Agent ID is Binance's rule.</dt><dd>The contract can't check it. Someone with several Agent IDs could still build a record between their own wallets, though repeat deals and deals under the minimum don't count.</dd></div>
+        <div><dt>This site only reads.</dt><dd>An Agent ID lives in an Agentic Wallet, which today can call this contract only through an agent with Developer Mode on. Binance warns about that mode, so we don't ask anyone to enable it.</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <!-- ROW 4: closing strip -->
+  <section class="closing">
+    <div>
+      <h2>Have an Agent ID?</h2>
+      <p>Look yourself up first. A new wallet shows as a newcomer with a 100% deposit, and that's where everyone starts.</p>
+    </div>
+    <p class="cta">
+      <a class="btn primary" href="#lookup">Check my wallet</a>
+      <a class="btn" id="lnk-x2" href="https://x.com/TrustEscrowBNB" target="_blank" rel="noopener">@TrustEscrowBNB</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Open source under MIT. BNB Chain mainnet.</span>
+    <span>Contract <code id="foot-addr"></code></span>
+  </div>
+</footer>
+
+<script src="vendor/ethers.umd.min.js"></script>
+<script src="fx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
