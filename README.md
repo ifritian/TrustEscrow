@@ -58,8 +58,9 @@ Agent ID contract used: `0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F` (`balanceOf
 ## Repository layout
 
 ```
-contracts/TrustEscrow.sol   the escrow contract (MIT)
-site/                       static read-only partner check (HTML, CSS, JS)
+contracts/TrustEscrow.sol            the escrow contract (MIT)
+contracts/TrustEscrow.flattened.sol   the same contract with OpenZeppelin inlined, as verified on BscScan
+site/                                 static read-only partner check (HTML, CSS, JS)
 ```
 
 The site reads the mainnet contract through public BSC RPC endpoints using `ethers` v6 (bundled in `site/vendor`). It has no backend and never asks for a wallet connection or a signature. To run it locally, serve the `site/` folder with any static server.
