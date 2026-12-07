@@ -7,6 +7,7 @@ Built for the Binance / BNB Chain Agent ID Hackathon.
 - **Live site (read-only partner check):** https://trustescrow.ifritiana.workers.dev
 - **Contract (BNB Smart Chain mainnet):** [`0x53C15Ae8d044f25efeEc1b010779F85243eF66ee`](https://bscscan.com/address/0x53C15Ae8d044f25efeEc1b010779F85243eF66ee#code), source verified on BscScan
 - **X:** [@TrustEscrowBNB](https://x.com/TrustEscrowBNB)
+- **Demo video (1 min):** https://youtu.be/7bHI1y7T2m4
 
 ## The problem
 
