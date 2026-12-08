@@ -25,8 +25,7 @@
     "function getOrder(uint256) view returns (tuple(address client, address worker, uint8 status, uint256 amount, uint256 stake, uint64 deadline, uint64 reviewPeriod, uint64 reviewEnds, uint64 disputedAt, bytes32 deliveryHash))"
   ];
   var AGENT_ABI = [
-    "function handleOf(address) view returns (string)",
-    "function ownerOfHandle(string) view returns (address)"
+    "function handleOf(address) view returns (string)"
   ];
 
   var STATUS = ["None", "Created", "Waiting for worker", "Review", "Disputed", "Completed", "Failed", "Cancelled", "Refunded (no verdict)"];
@@ -93,31 +92,9 @@
     return { count: n, orders: res };
   }
 
-  function normNames(q) {
-    var s = q.trim().replace(/^@/, "").toLowerCase();
-    var base = s.replace(/\.ai$/, "");
-    return Array.from(new Set([s, base, base + ".ai"]));
-  }
-
-  async function resolveQuery(ctx, q, ordersBox) {
-    if (ethers.isAddress(q.trim())) return ethers.getAddress(q.trim());
-    var names = normNames(q);
-    // 1) direct lookup on the Agent ID contract, if it exposes it
-    for (var i = 0; i < names.length; i++) {
-      try {
-        var a = await ctx.agent.ownerOfHandle(names[i]);
-        if (a && a !== ethers.ZeroAddress) return ethers.getAddress(a);
-      } catch (e) { /* function may not exist: fall through */ }
-    }
-    // 2) fall back to names of people that appear in TrustEscrow deals
-    var seen = {};
-    ordersBox.orders.forEach(function (o) { seen[o.client] = 1; seen[o.worker] = 1; });
-    var addrs = Object.keys(seen);
-    for (var j = 0; j < addrs.length; j++) {
-      var hnd = (await handleOf(ctx, addrs[j])).toLowerCase();
-      if (hnd && names.indexOf(hnd) !== -1) return addrs[j];
-    }
-    return null;
+  function resolveQuery(q) {
+    var t = q.trim();
+    return ethers.isAddress(t) ? ethers.getAddress(t) : null;
   }
 
   /* ---------- formatting ---------- */
@@ -213,6 +190,10 @@
   async function check(q) {
     q = (q || "").trim();
     if (!q) return;
+    if (!ethers.isAddress(q)) {
+      setMessage("Paste a wallet address that starts with 0x (42 characters). In the Binance app: Agentic Wallet \u2192 Receive.", "err");
+      return;
+    }
     var btn = $("go");
     btn.disabled = true;
     setMessage("Reading the contract on BNB Chain…", "loading");
@@ -220,7 +201,7 @@
     try {
       var out = await withRpc(async function (ctx) {
         var box = await fetchOrders(ctx);
-        var addr = await resolveQuery(ctx, q, box);
+        var addr = resolveQuery(q);
         if (!addr) return { notFound: true };
         var rep = await ctx.escrow.reputationOf(addr);
         var level = await ctx.escrow.levelOf(addr);
@@ -241,7 +222,7 @@
         };
       });
       if (out.notFound) {
-        setMessage("Could not find “" + q + "”. Name search only knows Agent IDs that took part in TrustEscrow deals. Paste the wallet address (0x…) instead: in the Binance app open Agentic Wallet → Receive.", "err");
+        setMessage("That does not look like a wallet address. Paste an address that starts with 0x.", "err");
       } else {
         setResult(renderProfile(out));
       }

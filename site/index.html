@@ -63,13 +63,13 @@
 
     <aside class="panel tool" id="lookup">
       <h2>Check a partner</h2>
-      <p class="sec-lead">Paste an Agent ID name or a wallet address. You see how many deals they finished, how many failed, and the deposit they'd owe on a new one. Nothing to sign, no wallet connection.</p>
+      <p class="sec-lead">Paste a wallet address. You see how many deals it finished, how many failed, and the deposit it would owe on a new one. Nothing to sign, no wallet connection.</p>
       <form id="form" class="search" autocomplete="off">
-        <label class="sr" for="q">Agent ID name or wallet address</label>
-        <input id="q" name="q" type="text" inputmode="text" spellcheck="false" placeholder="Agent ID name or 0x… address" required>
+        <label class="sr" for="q">Wallet address</label>
+        <input id="q" name="q" type="text" inputmode="text" spellcheck="false" placeholder="Wallet address, 0x…" required>
         <button type="submit" id="go">Check</button>
       </form>
-      <p class="hint">Names are found for Agent IDs that took part in TrustEscrow deals. Otherwise paste the wallet address (Binance app, Agentic Wallet, Receive). A wallet with no deals shows as a newcomer.</p>
+      <p class="hint">Your own address: Binance app, Agentic Wallet, Receive. A wallet with no deals shows as a newcomer.</p>
       <div id="result" aria-live="polite"></div>
     </aside>
   </section>
@@ -142,7 +142,8 @@
     <article class="panel" id="limits">
       <h2>What this does not do</h2>
       <dl class="limits">
-        <div><dt>One arbiter decides disputes.</dt><dd>A single address set at deployment. It is a point of trust, and we say so.</dd></div>
+        <div><dt>One arbiter decides disputes.</dt><dd>A single address set at deployment, which the owner can replace. It is a point of trust, and we say so.</dd></div>
+        <div><dt>What the owner can do.</dt><dd>Replace the arbiter or hand over ownership. Nothing else: no pause, no fees, no minting, and no way to take user funds out.</dd></div>
         <div><dt>One person, one Agent ID is Binance's rule.</dt><dd>The contract can't check it. Someone with several Agent IDs could still build a record between their own wallets, though repeat deals and deals under the minimum don't count.</dd></div>
         <div><dt>This site only reads.</dt><dd>An Agent ID lives in an Agentic Wallet, which today can call this contract only through an agent with Developer Mode on. Binance warns about that mode, so we don't ask anyone to enable it.</dd></div>
       </dl>

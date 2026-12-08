@@ -55,7 +55,7 @@ The first real call from an Agent ID holder: `treasury001.ai` called `setProfile
 
 ## Honest limits
 
-- **One arbiter decides disputes.** It is a single address set at deployment, so it is a point of trust.
+- **One arbiter decides disputes.** It is a single address set at deployment, which the owner can replace, so it is a point of trust.
 - **One person, one Agent ID is Binance's rule.** The contract cannot check it. Someone holding several Agent IDs could still build a record between their own wallets, although repeat deals and deals under the minimum do not count.
 - **The token must be a plain ERC20** (no fee-on-transfer).
 - **The website only reads.** An Agent ID lives in an Agentic Wallet, which today can call this contract only through an agent with Developer Mode on. Binance warns about that mode, so the site never asks anyone to enable it.
@@ -71,9 +71,13 @@ site/                                 static read-only partner check (HTML, CSS,
 
 The site reads the mainnet contract through public BSC RPC endpoints using `ethers` v6 (bundled in `site/vendor`). It has no backend and never asks for a wallet connection or a signature. To run it locally, serve the `site/` folder with any static server.
 
+## Owner permissions
+
+The owner can replace the arbiter (`setArbiter`), hand over ownership (`transferOwnership`) or give it up (`renounceOwnership`). There is no pause, no fee, no minting and no way for the owner to take user funds out.
+
 ## Checking a partner
 
-Paste an Agent ID name or a wallet address into the site. You get the number of finished and failed deals, and the deposit that wallet would owe on a new deal. Names are found for Agent IDs that took part in TrustEscrow deals; otherwise paste the wallet address.
+Paste a wallet address into the site. You get the number of finished and failed deals, and the deposit that wallet would owe on a new deal. Nothing to sign, no wallet connection.
 
 ## License
 
